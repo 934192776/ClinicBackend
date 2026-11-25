@@ -1,13 +1,17 @@
 const { test, expect } = require('@playwright/test');
+const { LoginPage } = require('./pages/LoginPage'); // ⭐ 引入我们刚才建的流水线
 
 test('Patient can login successfully', async ({ page }) => {
-  await page.goto('http://localhost:3000/login');
+  // 1. 初始化流水线
+  const loginPage = new LoginPage(page);
 
-  await page.locator('input[type="text"]').fill('patient1');
-  await page.locator('input[type="password"]').fill('Clinic@2026');
+  // 2. 使用流水线打开网页
+  await loginPage.goto();
 
-  await page.locator('button[type="submit"]').click();
+  // 3. 使用流水线执行登录（不需要写 locator 了，直接传账号密码）
+  await loginPage.login('patient1', 'Clinic@2026');
 
+  // 4. 依然是断言页面跳转
   await expect(page).toHaveURL('http://localhost:3000/');
   await expect(page.locator('text=My Appointments')).toBeVisible();
 });
