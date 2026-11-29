@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const { LoginPage } = require('./pages/LoginPage'); // ⭐ 引入我们刚才建的流水线
+const { LoginPage } = require('./pages/LoginPage'); // 引入流水线
 
 test('Patient can login successfully', async ({ page }) => {
   // 1. 初始化流水线
