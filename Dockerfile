@@ -16,6 +16,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # 6. 把本地 backend 目录下的所有代码（包括 manage.py, clinic 等）全部复制到容器的 /app 目录
 COPY . /app/
+RUN python manage.py collectstatic --noinput
 
 # 7. 声明容器运行时对外暴露的端口是 8000
 EXPOSE 8000
