@@ -1,0 +1,24 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "ClinicApp System. It provides a secure, role-based RESTful API for managing doctors, patients, and appointments.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/934192776/ClinicBackend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/934192776/ClinicBackend/issues"
+  },
+  "homepage": "https://github.com/934192776/ClinicBackend#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
