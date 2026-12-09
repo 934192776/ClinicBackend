@@ -4,18 +4,24 @@ from rest_framework.routers import DefaultRouter
 from rest_framework.authtoken.views import obtain_auth_token
 from clinic.views import RegisterView, CreateDoctorView, CreatePatientView
 
-
 from clinic.views import (
     DoctorViewSet, TimeSlotViewSet, AppointmentViewSet,
     current_user, CreatePatientView
 )
+
+# 导入重定向功能
+from django.views.generic import RedirectView
 
 router = DefaultRouter()
 router.register(r'doctors', DoctorViewSet)
 router.register(r'slots', TimeSlotViewSet, basename='slot')
 router.register(r'appointments', AppointmentViewSet, basename='appointment')
 
+
 urlpatterns = [
+    # 将根路径 '/' 重定向到 '/admin/'，打开域名直接跳到后台登录页
+    path('', RedirectView.as_view(url='/admin/', permanent=False)),
+
     path('admin/', admin.site.urls),
 
     # 认证获取 Token
